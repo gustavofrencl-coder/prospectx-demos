@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site de demonstração</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Anton&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tokens = Design System do unhas.figcraft (manicure e pedicure, modelo 1: chocolate, nude e areia) */
+:root{
+  --choco:#3A2117;--marrom:#5B3426;--caramelo:#A0745A;--latte:#C7A68F;--nude:#E9DDD2;--areia:#F4EDE6;--branco:#fff;--cinza:#8A7A70;--linha:#DCCBBE;
+  --grosso:'Anton',Impact,sans-serif;--mao:'Allura',cursive;--sans:'Montserrat',system-ui,sans-serif;
+  --gutter:clamp(20px,8.3vw,120px);--ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--choco);background:var(--areia);font-size:15px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{padding-inline:var(--gutter);max-width:1440px;margin-inline:auto}
+.sec{padding-block:clamp(60px,7vw,100px)}
+.foto{width:100%;height:100%;object-fit:cover;background:var(--nude)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.caps{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+
+/* Título: palavra grossa com a letra à mão encostando por cima */
+.t{display:inline-flex;flex-direction:column;line-height:.98}
+.t .m{font-family:var(--mao);font-size:.62em;color:var(--caramelo);line-height:1;margin-bottom:-.18em;position:relative;z-index:1;padding-left:var(--xm,0)}
+.t .g{font-family:var(--grosso);font-weight:400;text-transform:uppercase;letter-spacing:.005em}
+.h2{font-size:clamp(64px,6.4vw,92px)}
+.pil{display:inline-block;padding:6px 18px;border:1px solid currentColor;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;margin-bottom:22px}
+.txt{color:var(--marrom);max-width:560px}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 28px;border-radius:40px;border:1px solid var(--choco);background:var(--choco);color:var(--areia);font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;transition:background .25s,color .25s,transform .2s var(--ease)}
+.btn svg.i{width:15px;height:15px;transition:transform .25s var(--ease)}
+.btn:hover svg.i{transform:translateX(3px)}
+.btn:hover{background:var(--marrom);border-color:var(--marrom)}
+.btn:active{transform:scale(.97)}
+.btn--areia{background:var(--areia);border-color:var(--areia);color:var(--choco)}
+.btn--areia:hover{background:var(--nude);border-color:var(--nude)}
+.btn--linha{background:none;border-color:var(--areia);color:var(--areia)}
+.btn--linha:hover{background:var(--areia);color:var(--choco)}
+.btn--escura{background:none;color:var(--choco)}
+.btn--escura:hover{background:var(--choco);color:var(--areia)}
+.btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.bola{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--choco);color:var(--areia);flex-shrink:0}
+
+.demo-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:var(--choco);color:var(--areia);font-size:12px;padding:8px 16px;border-radius:999px;box-shadow:0 6px 24px #0004;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
+
+/* Menu */
+.topo-menu{position:sticky;top:0;z-index:50;background:#F4EDE6f2;backdrop-filter:blur(8px)}
+.menu{display:flex;align-items:center;justify-content:space-between;gap:24px;height:80px;position:relative}
+.logo{padding:7px 18px;border:1px solid var(--choco);border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;max-width:60vw;overflow:hidden;text-overflow:ellipsis}
+.nav{display:flex;gap:32px;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase}
+.nav a:hover{color:var(--caramelo)}
+.menu .btn{padding:11px 22px;font-size:11px}
+.menu-btn{display:none;width:44px;height:44px;place-items:center}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:22px;height:1.6px;background:var(--choco);position:relative}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+.menu-btn span::before{top:-7px}.menu-btn span::after{top:7px}
+
+/* Topo */
+.hero{position:relative;min-height:700px;background:var(--choco);color:var(--areia);overflow:hidden;display:flex;align-items:center}
+.hero>img{position:absolute;inset:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#3A2117F2 0%,#3A211799 45%,#3A211710 100%)}
+.hero__txt{position:relative;z-index:1;padding-block:100px 120px;margin-inline:0;width:100%}
+.hero__txt .caps{line-height:1.8}
+.hero h1{display:flex;flex-direction:column;margin:8px 0 46px}
+.hero h1 .g{font-family:var(--grosso);font-weight:400;font-size:clamp(130px,16vw,230px);line-height:1;letter-spacing:-.01em}
+.hero h1 .m{font-family:var(--mao);font-weight:400;font-size:clamp(76px,10.4vw,150px);line-height:.9;margin:-.3em 0 0 .8em;color:var(--caramelo);text-shadow:0 2px 14px #3A2117cc} /* revisão 02/12: cor própria e menos sobreposição, no PC ficava ilegível em cima do "UNHAS" */
+.hero__bts{display:flex;gap:14px;flex-wrap:wrap}
+.hero__lista{position:absolute;z-index:1;right:var(--gutter);top:55%;list-style:none;text-align:right;line-height:2}
+
+/* Serviços */
+.serv{display:grid;grid-template-columns:1fr 460px;gap:70px;align-items:center}
+.servicos{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;margin:26px 0 30px}
+.servico{display:flex;align-items:center;gap:16px;text-align:left;border-radius:40px;padding:2px;transition:transform .3s var(--ease)}
+.servico:hover{transform:translateX(4px)}
+.servico img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex-shrink:0;transition:box-shadow .3s}
+.servico:hover img{box-shadow:0 0 0 3px var(--latte)}
+.servico b{display:block;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.servico small{display:block;font-size:12px;color:var(--cinza);line-height:1.5}
+.servico em{display:block;font-style:normal;font-size:11px;font-weight:500;color:var(--caramelo)}
+.oval{border-radius:999px;overflow:hidden;aspect-ratio:460/600}
+
+/* Sobre */
+.sobre{background:var(--nude)}
+.sobre .wrap{display:grid;grid-template-columns:480px 1fr;gap:80px;align-items:center}
+.sobre .ft{border-radius:20px;overflow:hidden;aspect-ratio:480/560}
+.sobre .txt{margin:22px 0 26px}
+.itens{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;list-style:none}
+.itens li{display:flex;align-items:center;gap:14px}
+.itens b{display:block;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.itens small{display:block;font-size:12px;color:var(--cinza);line-height:1.4}
+
+/* Trabalhos */
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.cab p{font-size:12px;color:var(--cinza);text-align:right}
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:30px}
+.galeria figure{border-radius:14px;overflow:hidden;aspect-ratio:1/1.05}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.galeria figure:hover img{transform:scale(1.04)}
+
+/* Cuidados */
+.cuidados{background:var(--marrom);color:var(--areia)}
+.cuidados .wrap{display:grid;grid-template-columns:1fr 440px;gap:80px;align-items:center}
+.cuidados h2{font-family:var(--mao);font-weight:400;font-size:clamp(92px,9vw,130px);line-height:1;margin-bottom:20px}
+.cuidados ol{list-style:none;counter-reset:c}
+.cuidados li{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid #FFFFFF22;counter-increment:c}
+.cuidados li::before{content:"0" counter(c);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--areia);font-size:12px;font-weight:500;letter-spacing:0;flex-shrink:0}
+.cuidados .oval{aspect-ratio:440/560}
+
+/* Dúvidas */
+.duv{display:grid;grid-template-columns:380px 1fr;gap:80px}
+.faq{display:grid;gap:22px}
+.faq details{border-bottom:1px solid var(--linha);padding-bottom:20px}
+.faq summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;font-size:16px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"P";display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--choco);color:var(--areia);font-size:12px;font-weight:700;flex-shrink:0}
+.faq summary::after{content:"+";margin-left:auto;font-size:20px;font-weight:400;color:var(--caramelo);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{display:flex;gap:14px;margin-top:10px;font-size:14px;color:var(--cinza);line-height:1.6}
+.faq p::before{content:"R";display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--latte);color:var(--choco);font-size:12px;font-weight:500;flex-shrink:0}
+
+/* Agendamento em 4 passos */
+.ag-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:30px}
+.atend{display:flex;align-items:center;gap:12px}
+.atend small{display:block;font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--cinza)}
+.atend b{font-size:14px;font-weight:500}
+.passos{display:flex;align-items:center;gap:14px;list-style:none;margin-bottom:30px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cinza)}
+.passos li:not(.linha){display:flex;align-items:center;gap:10px;white-space:nowrap}
+.passos .num{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--linha);font-size:13px;letter-spacing:0;transition:background .25s,border-color .25s,color .25s}
+.passos .feito{color:var(--choco)}
+.passos .feito .num{background:var(--choco);border-color:var(--choco);color:var(--areia)}
+.passos .linha{flex:1;height:1px;background:var(--linha)}
+.painel{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:start;padding:22px;background:var(--nude);border-radius:22px}
+.etapa h3,.resumo h3{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;margin-bottom:12px}
+.opcoes{display:grid;gap:10px}
+.opcao{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 14px;border-radius:14px;background:var(--branco);border:1px solid var(--linha);transition:border-color .2s}
+.opcao:hover{border-color:var(--latte)}
+.opcao[aria-pressed="true"]{border:1.5px solid var(--choco)}
+.opcao .av{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--areia);color:var(--caramelo);flex-shrink:0}
+.opcao .av svg.i{width:18px;height:18px}
+.opcao>span:not(.av){flex:1;min-width:0;line-height:1.35}
+.opcao b{display:block;font-weight:500;font-size:14px}
+.opcao[aria-pressed="true"] b{font-weight:600}
+.opcao small{display:block;font-size:11px;color:var(--cinza)}
+.opcao i{width:20px;height:20px;border-radius:50%;border:1px solid var(--latte);flex-shrink:0;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:var(--areia)}
+.opcao[aria-pressed="true"] i{background:var(--choco);border-color:var(--choco)}
+.opcao[aria-pressed="true"] i::after{content:"✓"}
+.cal{padding:12px;border-radius:16px;background:var(--branco)}
+.cal__mes{display:flex;justify-content:space-between;align-items:center;padding:0 6px 8px}
+.cal__mes b{font-family:var(--grosso);font-weight:400;font-size:18px;text-transform:uppercase}
+.cal__mes button{width:30px;height:30px;border-radius:50%;color:var(--caramelo);font-size:18px}
+.cal__mes button:disabled{opacity:.25;cursor:default}
+.cal__grade{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;text-align:center}
+.cal__grade small{font-size:11px;font-weight:500;color:var(--cinza)}
+.cal__grade button{height:30px;border-radius:16px;font-size:12px;font-weight:500}
+.cal__grade button:hover:not(:disabled){background:var(--areia)}
+.cal__grade button:disabled{color:var(--linha);cursor:default}
+.cal__grade button[aria-pressed="true"]{background:var(--choco);color:var(--areia);font-weight:600}
+.horas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.horas button{height:38px;border-radius:30px;background:var(--branco);font-size:13px;font-weight:500}
+.horas button:hover{box-shadow:inset 0 0 0 1px var(--latte)}
+.horas button[aria-pressed="true"]{background:var(--choco);color:var(--areia);font-weight:600}
+.resumo{padding:22px;border-radius:16px;background:var(--branco)}
+.resumo dl div{padding:0 0 12px;margin-bottom:12px;border-bottom:1px solid var(--linha)}
+.resumo dt{font-size:11px;color:var(--cinza)}
+.resumo dd{font-size:15px;font-weight:500}
+.resumo__valor{display:flex;justify-content:space-between;align-items:center;margin:4px 0 16px;font-size:14px;font-weight:500}
+.resumo__valor b{font-family:var(--mao);font-weight:400;font-size:30px;color:var(--caramelo)}
+.resumo .btn{width:100%;padding:14px 10px;font-size:11px;letter-spacing:.12em;white-space:nowrap}
+.resumo p{font-size:11px;color:var(--cinza);margin-top:12px;line-height:1.4}
+
+/* Contato */
+.contato{background:var(--choco);color:var(--areia)}
+.contato .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:70px;align-items:center}
+.abertos small{display:block;font-size:14px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--latte);margin-left:6px}
+.abertos b{display:block;font-family:var(--mao);font-weight:400;font-size:clamp(90px,9vw,130px);line-height:.9;margin-bottom:26px}
+.contato h3{font-family:var(--grosso);font-weight:400;font-size:clamp(26px,2.4vw,34px);text-transform:uppercase;margin-bottom:14px}
+.dados{list-style:none;display:grid;gap:12px;margin-bottom:24px;font-size:14px}
+.dados li{display:flex;align-items:center;gap:14px}
+.dados svg.i{color:var(--latte)}
+.contato .bts{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.contato .caps{font-size:11px;color:var(--latte)}
+.mapa{border-radius:22px;overflow:hidden;height:420px;background:#4A2C20}
+.mapa iframe{width:100%;height:100%;border:0;filter:sepia(.35) saturate(.8)}
+
+.rodape{background:var(--choco);color:var(--latte);border-top:1px solid #FFFFFF1F}
+.rodape .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:24px 80px;font-size:11px}
+.rodape .logo{border-color:var(--areia);color:var(--areia)}
+
+.sobe{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.sobe.visivel{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.sobe{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:1180px){
+  .serv,.sobre .wrap,.cuidados .wrap,.duv,.contato .wrap{grid-template-columns:1fr;gap:36px}
+  .painel{grid-template-columns:1fr 1fr}
+  .hero__lista{display:none}
+}
+@media (max-width:900px){
+  .nav,.menu>.btn{display:none}
+  .menu-btn{display:grid}
+  .menu{height:62px}
+  .nav.aberto{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:62px;background:var(--areia);padding:8px var(--gutter) 16px;border-bottom:1px solid var(--linha)}
+  .nav.aberto a{padding:14px 0;border-bottom:1px solid var(--linha);font-size:11px}
+  .hero{min-height:720px;align-items:flex-end}
+  .hero::after{background:linear-gradient(180deg,#3A211710 0%,#3A2117CC 45%,#3A2117F7 100%)}
+  .hero__txt{padding-block:0 60px}
+  .hero__txt .caps{font-size:11px}
+  .hero h1{margin-bottom:26px}
+  .hero h1 .g{font-size:140px}
+  .hero h1 .m{font-size:72px;margin:-.38em 0 0 .7em}
+  .hero__bts .btn--linha{display:none}
+  .h2{font-size:64px}
+  .servicos{grid-template-columns:1fr}
+  .oval{aspect-ratio:350/300}
+  .itens{grid-template-columns:1fr}
+  .galeria{gap:8px}
+  .galeria figure{border-radius:8px;aspect-ratio:1/1.2}
+  .cab p{text-align:left}
+  .cuidados li{font-size:11px}
+  .cuidados .oval{aspect-ratio:350/360}
+  .passos li:not(:first-child) span:not(.num){display:none}
+  .passos{gap:10px}
+  .painel{grid-template-columns:1fr;padding:14px}
+  .mapa{height:220px}
+  .rodape .wrap{flex-direction:column;text-align:center;justify-content:center}
+}
+
+/* revisão 29/11: o selo fixo da demonstração não cobre o fim do rodapé */
+footer.rodape,footer.footer{border-bottom:56px solid transparent}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+</svg>
+
+<header class="topo-menu" id="topo">
+  <div class="wrap menu">
+    <a href="#topo" class="logo" data-c="nome">Nome do Espaço</a>
+    <nav class="nav" id="menu">
+      <a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#trabalhos">Trabalhos</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a>
+    </nav>
+    <a class="btn" href="#agenda">Agendar <svg class="i"><use href="#i-seta"/></svg></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu" data-menu><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <img class="foto" src="fotos/hero.jpg" alt="Mãos com unhas longas em tom nude">
+    <div class="wrap hero__txt">
+      <p class="caps">Unhas bonitas,<br>você mais feliz</p>
+      <h1><span class="g">UNHAS</span><span class="m">bem feitas</span></h1>
+      <div class="hero__bts">
+        <a class="btn btn--areia" href="#agenda">Agendar horário <svg class="i"><use href="#i-seta"/></svg></a>
+        <a class="btn btn--linha" href="#servicos">Ver serviços</a>
+      </div>
+    </div>
+    <ul class="hero__lista caps"><li>Manicure</li><li>Pedicure</li><li>Esmaltação em gel</li><li>Nail art</li><li>Alongamento</li></ul>
+  </section>
+
+  <section class="sec" id="servicos">
+    <div class="wrap serv">
+      <div>
+        <span class="pil">Serviços</span><br>
+        <h2 class="t h2"><span class="m">Nossos</span><span class="g">Serviços</span></h2>
+        <div class="servicos" data-servicos></div>
+        <a class="btn" href="#agenda">Agendar <svg class="i"><use href="#i-seta"/></svg></a>
+      </div>
+      <div class="oval sobe"><img class="foto" src="fotos/esmalte.jpg" alt="Vidro de esmalte nude aberto" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="sec sobre" id="sobre">
+    <div class="wrap">
+      <div class="ft sobe"><img class="foto" src="fotos/sobre.jpg" alt="Manicure passando esmalte" loading="lazy"></div>
+      <div class="sobe">
+        <span class="pil">Sobre o espaço</span><br>
+        <h2 class="t h2"><span class="m">Nosso</span><span class="g">Jeito</span></h2>
+        <p class="txt">A gente acredita em unhas saudáveis, beleza sem complicação e um momento só seu. Cada atendimento é feito com calma, materiais de qualidade e atenção aos detalhes, para o resultado durar.</p>
+        <ul class="itens">
+          <li><span class="bola"><svg class="i"><use href="#i-shield-check"/></svg></span><span><b>Higiene</b><small>Alicates esterilizados a cada cliente</small></span></li>
+          <li><span class="bola"><svg class="i"><use href="#i-sparkles"/></svg></span><span><b>Materiais de qualidade</b><small>Esmaltes e produtos confiáveis</small></span></li>
+          <li><span class="bola"><svg class="i"><use href="#i-heart"/></svg></span><span><b>Atendimento com calma</b><small>Seu tempo é respeitado</small></span></li>
+          <li><span class="bola"><svg class="i"><use href="#i-calendar"/></svg></span><span><b>Horário marcado</b><small>Agenda pelo WhatsApp</small></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="trabalhos">
+    <div class="wrap">
+      <div class="cab">
+        <h2 class="t h2"><span class="m">Nossos</span><span class="g">Trabalhos</span></h2>
+        <p>Fotos ilustrativas. No site de verdade entram<br>os trabalhos do próprio espaço.</p>
+      </div>
+      <div class="galeria">
+        <figure class="sobe"><img src="fotos/g1.jpg" alt="Trabalho 1" loading="lazy"></figure>
+        <figure class="sobe"><img src="fotos/g2.jpg" alt="Trabalho 2" loading="lazy"></figure>
+        <figure class="sobe"><img src="fotos/g3.jpg" alt="Trabalho 3" loading="lazy"></figure>
+        <figure class="sobe"><img src="fotos/g4.jpg" alt="Trabalho 4" loading="lazy"></figure>
+        <figure class="sobe"><img src="fotos/g5.jpg" alt="Trabalho 5" loading="lazy"></figure>
+        <figure class="sobe"><img src="fotos/g6.jpg" alt="Trabalho 6" loading="lazy"></figure>
+      </div>
+      <a class="btn btn--escura" data-se="instagram" data-instagram href="#" target="_blank" rel="noopener">Ver mais no Instagram <svg class="i"><use href="#i-seta"/></svg></a>
+    </div>
+  </section>
+
+  <section class="sec cuidados">
+    <div class="wrap">
+      <div>
+        <span class="pil">Depois do atendimento</span>
+        <h2>Cuidados</h2>
+        <ol class="caps">
+          <li>Use luvas nas tarefas de casa</li>
+          <li>Hidrate as cutículas todos os dias</li>
+          <li>Não use as unhas como ferramenta</li>
+          <li>Seque bem as mãos depois de lavar</li>
+          <li>Marque a manutenção do gel a cada 3 ou 4 semanas</li>
+        </ol>
+      </div>
+      <div class="oval sobe"><img class="foto" src="fotos/cuidados.jpg" alt="Mãos com unhas nude e anéis" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="duvidas">
+    <div class="wrap duv">
+      <div>
+        <span class="pil">Dúvidas</span><br>
+        <h2 class="t h2" style="--xm:.6em"><span class="m">você perguntou</span><span class="g">Dúvidas</span></h2>
+      </div>
+      <div class="faq">
+        <details open><summary>Preciso agendar?</summary><p>Sim, assim o seu horário fica garantido. É só escolher no agendamento logo abaixo.</p></details>
+        <details><summary>Quanto tempo leva?</summary><p>Depende do serviço. A gente te avisa o tempo certinho na hora de confirmar.</p></details>
+        <details><summary>Vocês fazem nail art?</summary><p>Sim, de um detalhe simples a desenhos mais elaborados. Pode trazer a sua referência.</p></details>
+        <details><summary>Os materiais são esterilizados?</summary><p>Sim. Alicates e espátulas são esterilizados a cada cliente.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="agenda" style="padding-top:0">
+    <div class="wrap">
+      <div class="ag-cab">
+        <div><span class="pil">Agendamento</span><br><h2 class="t h2" style="--xm:1.7em"><span class="m">seu horário</span><span class="g">Agende</span></h2></div>
+        <div class="atend" data-se="horario"><span class="bola"><svg class="i"><use href="#i-clock"/></svg></span><div><small>ATENDIMENTO</small><b data-c="horario"></b></div></div>
+      </div>
+      <ol class="passos" data-passos>
+        <li><span class="num">1</span><span>Serviço</span></li><li class="linha" aria-hidden="true"></li>
+        <li><span class="num">2</span><span>Profissional</span></li><li class="linha" aria-hidden="true"></li>
+        <li><span class="num">3</span><span>Dia e hora</span></li><li class="linha" aria-hidden="true"></li>
+        <li><span class="num">4</span><span>Confirmar</span></li>
+      </ol>
+      <div class="painel">
+        <div class="etapa"><h3>1 · Escolha o serviço</h3><div class="opcoes" data-lista="servico"></div></div>
+        <div class="etapa"><h3>2 · Escolha a profissional</h3><div class="opcoes" data-lista="prof"></div></div>
+        <div class="etapa">
+          <h3>3 · Escolha dia e hora</h3>
+          <div class="cal">
+            <div class="cal__mes"><button type="button" aria-label="Mês anterior" data-mes="-1">‹</button><b data-mes-nome></b><button type="button" aria-label="Próximo mês" data-mes="1">›</button></div>
+            <div class="cal__grade" data-dias></div>
+          </div>
+          <div class="horas" data-horas></div>
+        </div>
+        <aside class="resumo" aria-live="polite">
+          <h3>4 · Resumo</h3>
+          <dl>
+            <div><dt>Serviço</dt><dd data-r="servico">—</dd></div>
+            <div><dt>Profissional</dt><dd data-r="prof">—</dd></div>
+            <div><dt>Data</dt><dd data-r="data">—</dd></div>
+            <div><dt>Horário</dt><dd data-r="hora">—</dd></div>
+          </dl>
+          <div class="resumo__valor">Valor <b>sob consulta</b></div>
+          <a class="btn" href="#contato" data-confirmar aria-disabled="true">Confirmar no WhatsApp</a>
+          <p data-aviso>Escolha serviço, dia e horário para confirmar.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec contato" id="contato">
+    <div class="wrap">
+      <div>
+        <p class="abertos"><small>Estamos</small><b>abertos</b></p>
+        <h3 data-se="horario" data-c="horario"></h3>
+        <ul class="dados">
+          <li data-se="endereco"><svg class="i"><use href="#i-pin"/></svg><span data-c="endereco"></span></li>
+          <li data-se="telefone"><svg class="i"><use href="#i-phone"/></svg><span><span data-c="telefone"></span> · WhatsApp</span></li>
+        </ul>
+        <div class="bts">
+          <a class="btn btn--areia" href="#agenda">Agendar <svg class="i"><use href="#i-seta"/></svg></a>
+          <a class="btn btn--linha" data-se="instagram" data-instagram href="#" target="_blank" rel="noopener">Instagram</a>
+        </div>
+        <p class="caps">Manicure · Pedicure · Gel · Nail art · Alongamento</p>
+      </div>
+      <div class="mapa" data-se="endereco" data-mapa></div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <span class="logo" data-c="nome">Nome do Espaço</span>
+    <span>© <span data-c="nome">Nome do Espaço</span> · site de demonstração · Fotos: Unsplash</span>
+  </div>
+</footer>
+<div class="demo-bar" role="note">Versão de demonstração feita para <span data-c="nome">o espaço</span></div>
+
+<script>
+const CLINICA = {"nome":"LR Nails Esmalteria Delivery","endereco":"R. Leandro Dupret - Vila Clementino, São Paulo - SP, 04025-014","horario":"segunda: 08:00–19:00 · terça: 08:00–19:00 · quarta: 08:00–19:00 · quinta: 08:00–19:00 · sexta: 08:00–19:00 · sábado: 08:00–19:00 · domingo: 10:00–17:00","telefone":"(11) 97709-5803","whatsapp":"5511977095803","instagram":"","rt":""}; /*CLINICA*/
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// Serviços: [nome, texto, foto]; sem preço (valor sob consulta)
+const SERVICOS = [
+  ['Manicure', 'Cutilagem, lixa e esmaltação', 's-manicure.jpg'],
+  ['Pedicure', 'Pés macios e unhas bem feitas', 's-pedicure.jpg'],
+  ['Esmaltação em gel', 'Brilho e cor por mais tempo', 's-gel.jpg'],
+  ['Nail art', 'Do traço simples ao desenho', 's-nailart.jpg'],
+  ['Alongamento', 'Fibra ou gel, no formato que você quer', 's-alongamento.jpg'],
+  ['Spa dos pés', 'Escalda-pés, esfoliação e hidratação', 's-spa.jpg'],
+];
+// Profissionais: nomes e fotos reais entram quando o espaço fechar o site
+const PROFS = [['Sem preferência', 'quem estiver livre'], ['Profissional 1', 'nome e foto a preencher'], ['Profissional 2', 'nome e foto a preencher']];
+const HORAS = ['09:00', '10:30', '13:00', '14:30', '16:00', '17:30'];
+
+$('[data-servicos]').innerHTML = SERVICOS.map(([nome, txt, foto], i) => `
+  <a class="servico sobe" href="#agenda" data-escolher="${i}">
+    <img src="fotos/${foto}" alt="" loading="lazy">
+    <span><b>${esc(nome)}</b><small>${esc(txt)}</small><em>Valor sob consulta</em></span>
+  </a>`).join('');
+
+// Dados da empresa (vêm da linha CLINICA, que o app preenche)
+$$('[data-c]').forEach((el) => { el.textContent = CLINICA[el.dataset.c] || ''; });
+$$('[data-se]').forEach((el) => { if (!CLINICA[el.dataset.se]) el.remove(); });
+document.title = CLINICA.nome + ' · demonstração';
+const zap = (CLINICA.whatsapp || '').replace(/\D/g, '');
+const linkZap = (msg) => `https://wa.me/${zap}?text=${encodeURIComponent(msg)}`;
+const insta = (CLINICA.instagram || '').replace(/^@/, '');
+$$('[data-instagram]').forEach((a) => { a.href = 'https://instagram.com/' + encodeURIComponent(insta); });
+const mapa = $('[data-mapa]');
+if (mapa) mapa.innerHTML = `<iframe title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(CLINICA.endereco)}&output=embed"></iframe>`;
+
+// ---------- Agendamento: monta o pedido e abre o WhatsApp do espaço ----------
+const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const sel = { servico: null, prof: 0, data: null, hora: null };
+let mes = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+
+function opcoes(tipo, itens, avatar) {
+  $(`[data-lista="${tipo}"]`).innerHTML = itens.map(([nome, sub], i) => `
+    <button type="button" class="opcao" data-${tipo}="${i}" aria-pressed="false">
+      ${avatar && i ? '<span class="av"><svg class="i"><use href="#i-user"/></svg></span>' : ''}<span><b>${esc(nome)}</b><small>${esc(sub)}</small></span><i aria-hidden="true"></i>
+    </button>`).join('');
+}
+opcoes('servico', SERVICOS.map(([n]) => [n, 'Valor sob consulta']));
+opcoes('prof', PROFS, true);
+
+function dias() {
+  $('[data-mes-nome]').textContent = MESES[mes.getMonth()];
+  $('[data-mes="-1"]').disabled = mes <= new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+  const ini = mes.getDay(), total = new Date(mes.getFullYear(), mes.getMonth() + 1, 0).getDate();
+  let h = 'DSTQQSS'.split('').map((d) => `<small>${d}</small>`).join('') + '<span></span>'.repeat(ini);
+  for (let d = 1; d <= total; d++) {
+    const dt = new Date(mes.getFullYear(), mes.getMonth(), d);
+    const marcado = sel.data && dt.getTime() === sel.data.getTime();
+    // shortcut: domingo fechado para todos; quando o espaço fechar o site, ajustar pelos dias dele
+    h += `<button type="button" data-dia="${d}" ${dt < hoje || dt.getDay() === 0 ? 'disabled' : ''} aria-pressed="${!!marcado}" aria-label="${d} de ${MESES[mes.getMonth()]}">${d}</button>`;
+  }
+  $('[data-dias]').innerHTML = h;
+}
+$('[data-horas]').innerHTML = HORAS.map((h) => `<button type="button" data-hora="${h}" aria-pressed="false">${h}</button>`).join('');
+
+function atualizar() {
+  $$('[data-servico]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.servico === sel.servico));
+  $$('[data-prof]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.prof === sel.prof));
+  $$('[data-hora]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.hora === sel.hora));
+  const s = SERVICOS[sel.servico], data = sel.data && `${sel.data.getDate()} de ${MESES[sel.data.getMonth()]}`;
+  $('[data-r="servico"]').textContent = s ? s[0] : '—';
+  $('[data-r="prof"]').textContent = PROFS[sel.prof][0];
+  $('[data-r="data"]').textContent = data || '—';
+  $('[data-r="hora"]').textContent = sel.hora || '—';
+  const pronto = s && sel.data && sel.hora;
+  const passos = [s, s, sel.data && sel.hora, pronto];
+  $$('[data-passos] li:not(.linha)').forEach((li, i) => li.classList.toggle('feito', !!passos[i]));
+  const b = $('[data-confirmar]');
+  b.setAttribute('aria-disabled', !pronto);
+  $('[data-aviso]').textContent = pronto ? (zap ? 'Abre o WhatsApp com o pedido pronto. O espaço confirma por lá.' : 'Sem WhatsApp cadastrado: veja os contatos abaixo.') : 'Escolha serviço, dia e horário para confirmar.';
+  if (pronto && zap) {
+    const com = sel.prof ? ` com ${PROFS[sel.prof][0]}` : '';
+    b.href = linkZap(`Olá! Vi o site e quero agendar: ${s[0]}${com}, dia ${data} às ${sel.hora}. Pode confirmar?`);
+    b.target = '_blank'; b.rel = 'noopener';
+  } else { b.href = '#contato'; b.removeAttribute('target'); }
+}
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-servico],[data-prof],[data-dia],[data-hora],[data-mes],[data-escolher]');
+  if (!t) return;
+  if (t.dataset.servico) sel.servico = +t.dataset.servico;
+  if (t.dataset.prof) sel.prof = +t.dataset.prof;
+  if (t.dataset.hora) sel.hora = t.dataset.hora;
+  if (t.dataset.escolher) sel.servico = +t.dataset.escolher;
+  if (t.dataset.dia) { sel.data = new Date(mes.getFullYear(), mes.getMonth(), +t.dataset.dia); dias(); }
+  if (t.dataset.mes) { mes = new Date(mes.getFullYear(), mes.getMonth() + +t.dataset.mes, 1); dias(); }
+  atualizar();
+});
+dias(); atualizar();
+
+// Menu do celular
+const menuBtn = $('[data-menu]'), menu = $('#menu');
+menuBtn.addEventListener('click', () => { const a = menu.classList.toggle('aberto'); menuBtn.setAttribute('aria-expanded', a); });
+$$('a', menu).forEach((a) => a.addEventListener('click', () => { menu.classList.remove('aberto'); menuBtn.setAttribute('aria-expanded', false); }));
+
+// Entrada ao rolar
+const io = new IntersectionObserver((itens) => itens.forEach((i) => { if (i.isIntersecting) { i.target.classList.add('visivel'); io.unobserve(i.target); } }), { rootMargin: '0px 0px -8% 0px' });
+$$('.sobe').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+</script>
+</body>
+</html>
