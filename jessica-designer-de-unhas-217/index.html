@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Demonstração</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,700&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Manicure modelo 2: estilo catálogo (fundo escuro, Playfair branco + lilás em itálico, Poppins) */
+:root{
+  --bg:#0B0B0D;--bg2:#121114;--card:#18171B;--linha:#2A282F;--tx:#F5F3F8;--tx2:#A9A4B2;--lilas:#B69ADF;--lilas2:#2A2236;
+  --serif:'Playfair Display',Georgia,serif;--sans:'Poppins',system-ui,sans-serif;
+  --gutter:clamp(20px,6vw,96px);--ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);font-size:15px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:var(--gutter)}
+.sec{padding-block:clamp(72px,10vw,128px)}
+section[id]{scroll-margin-top:64px}
+.caps{font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--tx2)}
+.t{font-family:var(--serif);font-weight:700;line-height:.98;letter-spacing:-.01em}
+.t span{display:block}
+.t em{display:block;font-style:italic;color:var(--lilas);padding-left:var(--rec,.9em)}
+.h2{font-size:clamp(44px,6vw,76px);margin-bottom:28px}
+.txt{color:var(--tx2);max-width:46ch}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid var(--lilas);background:var(--lilas);color:#141018;font-size:13px;font-weight:600;letter-spacing:.06em;transition:background .25s,color .25s,transform .2s var(--ease)}
+.btn:hover{background:#C8B2EA}
+.btn:active{transform:scale(.97)}
+.btn--linha{background:transparent;color:var(--tx);border-color:#ffffff55}
+.btn--linha:hover{background:#ffffff14}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+
+.demo-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:var(--lilas2);color:var(--tx);border:1px solid #ffffff1f;font-size:12px;padding:8px 16px;border-radius:999px;box-shadow:0 6px 24px #0008;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
+
+/* topo */
+.topo{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.topo.rolou{background:#0B0B0DEE;backdrop-filter:blur(10px);border-color:var(--linha)}
+.menu{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.marca{display:flex;align-items:center;min-width:0}
+.marca img{height:44px;width:auto}
+.marca b{font-family:var(--serif);font-weight:700;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56vw}
+.nav{display:flex;gap:28px;font-size:13px;color:var(--tx2)}
+.nav a:hover{color:var(--tx)}
+.menu .btn{min-height:42px;padding:0 20px}
+.menu-btn{display:none;width:44px;height:44px;place-items:center}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:22px;height:2px;background:var(--tx);position:relative;transition:transform .25s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+.menu-btn span::before{top:-7px}.menu-btn span::after{top:7px}
+
+/* capa */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0B0B0D66 0%,#0B0B0D33 35%,#0B0B0DE6 78%,#0B0B0D 100%)}
+.hero .wrap{width:100%;padding-block:0 clamp(56px,9vw,110px)}
+.hero h1{font-size:clamp(64px,10vw,132px);margin:14px 0 22px}
+.hero p.txt{color:#E4E0EA;margin-bottom:30px}
+.bts{display:flex;flex-wrap:wrap;gap:12px}
+.insta-v{position:absolute;right:clamp(14px,2vw,28px);top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#ffffffaa}
+
+/* boas-vindas */
+.bv{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px);align-items:center}
+.bv .ft{aspect-ratio:4/5;border-radius:24px;overflow:hidden}
+.bv .ft img{width:100%;height:100%;object-fit:cover}
+.bv .ass{font-family:var(--serif);font-style:italic;font-weight:700;font-size:30px;color:var(--lilas);margin-top:22px}
+
+/* serviços */
+.servicos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.serv{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--linha);border-radius:24px;overflow:hidden}
+.serv .ft{position:relative;aspect-ratio:4/3;overflow:hidden}
+.serv .ft img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.serv:hover .ft img{transform:scale(1.04)}
+.serv .tag{position:absolute;left:14px;top:14px;padding:5px 12px;border-radius:999px;background:#0B0B0DCC;color:var(--lilas);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.serv .cp{display:flex;flex-direction:column;gap:8px;padding:22px 22px 24px;flex:1}
+.serv .sub{font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--tx2)}
+.serv h3{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.1}
+.serv p{font-size:14px;color:var(--tx2);flex:1}
+.serv .pe{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.preco{font-family:var(--serif);font-style:italic;font-weight:700;font-size:30px;color:var(--lilas);line-height:1}
+.preco small{display:block;font-family:var(--sans);font-style:normal;font-weight:500;font-size:11px;letter-spacing:.04em;color:var(--tx2);margin-bottom:6px}
+.preco.sc{font-family:var(--sans);font-style:normal;font-weight:500;font-size:13px}
+.serv .quero{font-size:12px;font-weight:600;letter-spacing:.06em;padding:10px 16px;border-radius:999px;border:1px solid #ffffff33;white-space:nowrap;transition:background .2s,border-color .2s}
+.serv .quero:hover{background:#ffffff12;border-color:var(--lilas)}
+
+/* extras (nail art, remoção…) */
+.extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:20px}
+.extra{background:var(--bg2);border:1px solid var(--linha);border-radius:24px;padding:26px}
+.extra h3{font-family:var(--serif);font-weight:700;font-size:28px;margin-bottom:14px}
+.extra h3 em{font-style:italic;color:var(--lilas)}
+.linhas{list-style:none}
+.linhas li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--linha)}
+.linhas li:last-child{border-bottom:0}
+.linhas b{font-family:var(--serif);font-weight:500;font-size:19px}
+.linhas span{font-size:14px;color:var(--tx);white-space:nowrap}
+.extra .nota{font-size:13px;color:var(--tx2);margin-top:12px}
+
+/* dias e horários */
+.agenda{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px)}
+.dias{list-style:none;margin-bottom:28px}
+.dias li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--linha)}
+.dias b{font-weight:500}
+.dias span{color:var(--tx2);font-size:14px;text-align:right}
+.horas{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 10px}
+.horas span{padding:10px 18px;border-radius:999px;border:1px solid var(--linha);font-size:14px;font-weight:500}
+.horas span.pr{border-color:var(--lilas);color:var(--lilas)}
+.premium{background:var(--card);border:1px solid var(--linha);border-radius:24px;padding:26px}
+.premium h3{font-family:var(--serif);font-weight:700;font-size:30px;line-height:1.05;margin-bottom:8px}
+.premium h3 em{font-style:italic;color:var(--lilas)}
+
+/* combinados */
+.comb{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px)}
+.pol{list-style:none;counter-reset:p}
+.pol li{counter-increment:p;display:flex;gap:18px;padding:15px 0;border-bottom:1px solid var(--linha);font-size:15px;font-style:italic;color:#E4E0EA}
+.pol li::before{content:counter(p,decimal-leading-zero);font-family:var(--serif);font-style:normal;font-weight:500;color:var(--lilas);min-width:26px}
+.canc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 14px}
+.canc div{background:var(--card);border:1px solid var(--linha);border-radius:20px;padding:20px}
+.canc small{display:block;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--tx2);margin-bottom:8px}
+.canc b{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(20px,2vw,24px);color:var(--lilas);white-space:nowrap}
+
+/* galeria */
+.galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.galeria figure{aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:var(--card)}
+.galeria img{width:100%;height:100%;object-fit:cover}
+
+/* pedir horário */
+.pedir{background:var(--bg2);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.pedir .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(36px,6vw,96px);align-items:start}
+.painel{background:var(--card);border:1px solid var(--linha);border-radius:24px;padding:clamp(20px,3vw,32px)}
+.painel h3{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--tx2);margin:0 0 12px}
+.painel h3:not(:first-child){margin-top:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--linha);font-size:13px;font-weight:500;transition:background .2s,border-color .2s,color .2s}
+.chips button:hover{border-color:#ffffff55}
+.chips button[aria-pressed="true"]{background:var(--lilas);border-color:var(--lilas);color:#141018;font-weight:600}
+.painel .btn{width:100%;margin-top:26px}
+.painel p.aviso{font-size:12px;color:var(--tx2);margin-top:10px;text-align:center}
+.passo3{list-style:none;display:grid;gap:14px;margin-top:8px}
+.passo3 li{display:flex;gap:14px;align-items:flex-start;color:var(--tx2);font-size:14px}
+.passo3 b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--lilas2);color:var(--lilas);font-family:var(--serif);font-weight:700;font-size:13px;flex-shrink:0}
+
+/* contato */
+.contato .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(36px,6vw,96px);align-items:center}
+.dados{list-style:none;display:grid;gap:14px;margin:6px 0 28px}
+.dados li{display:flex;gap:14px;align-items:flex-start;color:#E4E0EA}
+.dados .i{color:var(--lilas);margin-top:3px}
+.mapa{border-radius:24px;overflow:hidden;height:380px;background:var(--card)}
+.mapa iframe{width:100%;height:100%;border:0;filter:grayscale(.6) invert(.9) hue-rotate(180deg) contrast(.9)}
+
+.rodape{border-top:1px solid var(--linha);color:var(--tx2);font-size:12px}
+.rodape .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:26px 84px}
+
+.sobe{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.sobe.visivel{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.sobe{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.serv .ft img{transition:none}}
+
+@media (max-width:1000px){
+  .servicos{grid-template-columns:1fr 1fr}
+  .bv,.agenda,.comb,.pedir .wrap,.contato .wrap{grid-template-columns:1fr}
+  .galeria{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:760px){
+  .nav,.menu>.btn{display:none}
+  .menu-btn{display:grid}
+  .menu{height:64px}
+  .marca img{height:38px}
+  .nav.aberto{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:64px;background:var(--bg);padding:6px var(--gutter) 14px;border-bottom:1px solid var(--linha)}
+  .nav.aberto a{padding:14px 0;border-bottom:1px solid var(--linha);font-size:15px;color:var(--tx)}
+  .topo:has(.nav.aberto){background:var(--bg)}
+  .servicos{grid-template-columns:1fr}
+  .galeria{grid-template-columns:1fr 1fr;gap:8px}
+  .galeria figure{border-radius:12px}
+  .insta-v{display:none}
+  .bv .ft{aspect-ratio:4/3}
+  .canc{grid-template-columns:1fr}
+  .mapa{height:240px}
+  .rodape .wrap{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-insta" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+</svg>
+
+<header class="topo" data-topo>
+  <div class="wrap menu">
+    <a href="#topo" class="marca" data-marca aria-label="Início"><b data-c="nome">Nome do Espaço</b></a>
+    <nav class="nav" id="menu">
+      <a href="#servicos">Serviços</a><a href="#horarios" data-se-sec="horarios">Horários</a><a href="#combinados" data-se-sec="combinados">Combinados</a><a href="#trabalhos">Trabalhos</a><a href="#contato">Contato</a>
+    </nav>
+    <a class="btn" href="#pedir">Pedir horário</a>
+    <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu" data-menu><span></span></button>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero">
+    <img data-hero src="fotos/hero.jpg" alt="Mãos com unhas feitas">
+    <div class="wrap">
+      <p class="caps" data-local></p>
+      <h1 class="t" data-titulo></h1>
+      <p class="txt" data-chamada></p>
+      <div class="bts">
+        <a class="btn" href="#servicos">Ver serviços e valores <svg class="i"><use href="#i-seta"/></svg></a>
+        <a class="btn btn--linha" href="#pedir">Pedir horário</a>
+      </div>
+    </div>
+    <span class="insta-v" data-insta-v></span>
+  </section>
+
+  <section class="sec" data-sec="boasVindas">
+    <div class="wrap bv">
+      <div class="sobe">
+        <h2 class="t h2" data-bv-titulo></h2>
+        <p class="txt" data-bv-texto></p>
+        <p class="ass" data-bv-ass></p>
+      </div>
+      <div class="ft sobe"><img data-bv-foto src="" alt="" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="servicos" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="t h2"><span>Serviços</span><em>e valores</em></h2>
+      <div class="servicos" data-servicos></div>
+      <div class="extras" data-extras></div>
+    </div>
+  </section>
+
+  <section class="sec" id="horarios" data-sec="horarios" style="padding-top:0">
+    <div class="wrap agenda">
+      <div class="sobe">
+        <h2 class="t h2"><span>Dias e</span><em>horários</em></h2>
+        <ul class="dias" data-dias></ul>
+        <p class="caps" data-horas-tit>Horários fixos</p>
+        <div class="horas" data-horas></div>
+        <p class="txt" data-horario-livre style="font-size:14px"></p>
+      </div>
+      <div class="premium sobe" data-premium></div>
+    </div>
+  </section>
+
+  <section class="sec" id="combinados" data-sec="combinados" style="padding-top:0">
+    <div class="wrap comb">
+      <div class="sobe">
+        <h2 class="t h2"><span>Como</span><em>funciona</em></h2>
+        <ol class="pol" data-politicas></ol>
+      </div>
+      <div class="sobe" data-canc></div>
+    </div>
+  </section>
+
+  <section class="sec" id="trabalhos" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="t h2"><span>Meus</span><em>trabalhos</em></h2>
+      <div class="galeria" data-galeria></div>
+      <div class="bts" style="margin-top:28px"><a class="btn btn--linha" data-instagram href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-insta"/></svg> Ver mais no Instagram</a></div>
+    </div>
+  </section>
+
+  <section class="sec pedir" id="pedir">
+    <div class="wrap">
+      <div>
+        <h2 class="t h2"><span>Pedir</span><em>horário</em></h2>
+        <p class="txt">Escolha o serviço, o dia e o horário que ficam melhor para você. A mensagem já vai pronta para o WhatsApp, e o horário é confirmado por lá.</p>
+        <ol class="passo3">
+          <li><b>1</b><span>Escolha o serviço</span></li>
+          <li><b>2</b><span>Escolha o dia e o melhor horário</span></li>
+          <li><b>3</b><span>Envie a mensagem pronta e aguarde a confirmação</span></li>
+        </ol>
+      </div>
+      <div class="painel">
+        <h3>Serviço</h3>
+        <div class="chips" data-escolha="servico"></div>
+        <h3>Dia</h3>
+        <div class="chips" data-escolha="dia"></div>
+        <h3 data-per-tit>Melhor período</h3>
+        <div class="chips" data-escolha="periodo"></div>
+        <a class="btn" href="#contato" data-enviar aria-disabled="true"><svg class="i"><use href="#i-zap"/></svg> Chamar no WhatsApp</a>
+        <p class="aviso" data-aviso aria-live="polite">Escolha o serviço para montar a mensagem.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec contato" id="contato">
+    <div class="wrap">
+      <div>
+        <h2 class="t h2"><span>Vem</span><em>me ver</em></h2>
+        <ul class="dados">
+          <li data-se="endereco"><svg class="i"><use href="#i-pin"/></svg><span data-c="endereco"></span></li>
+          <li data-se="horario"><svg class="i"><use href="#i-clock"/></svg><span data-c="horario"></span></li>
+          <li data-tem-zap><svg class="i"><use href="#i-zap"/></svg><span data-tel></span></li>
+          <li data-tem-insta><svg class="i"><use href="#i-insta"/></svg><span data-insta-txt></span></li>
+        </ul>
+        <div class="bts"><a class="btn" href="#pedir">Pedir horário <svg class="i"><use href="#i-seta"/></svg></a></div>
+      </div>
+      <div class="mapa" data-se="endereco" data-mapa></div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <span>© <span data-c="nome">Nome do Espaço</span></span>
+    <span>Site de demonstração · <span data-credito></span></span>
+  </div>
+</footer>
+<div class="demo-bar" role="note">Versão de demonstração feita para <span data-c="nome">o espaço</span></div>
+
+<script src="conteudo.js"></script>
+<script>
+const CLINICA = {"nome":"Jéssica | Designer de Unhas","endereco":"R. das Grumixamas, 99 - Jabaquara, São Paulo - SP, 04349-000","horario":"","telefone":"+55 11 95864-3126","whatsapp":"5511958643126","instagram":"","rt":""}; /*CLINICA*/
+
+const C = window.CONTEUDO || {};
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const tituloDuplo = ([a, b]) => `<span>${esc(a)}</span><em>${esc(b)}</em>`;
+const some = (sel) => { const el = $(sel); if (el) el.remove(); };
+
+// dados da empresa (linha CLINICA, preenchida pelo app)
+$$('[data-c]').forEach((el) => { el.textContent = CLINICA[el.dataset.c] || ''; });
+$$('[data-se]').forEach((el) => { if (!CLINICA[el.dataset.se]) el.remove(); });
+document.title = CLINICA.nome + ' · demonstração';
+// número do conteúdo (ex.: o WhatsApp que está no catálogo) vale mais que o do cadastro
+const zap = (C.whatsapp || CLINICA.whatsapp || '').replace(/\D/g, '');
+const linkZap = (msg) => `https://wa.me/${zap}?text=${encodeURIComponent(msg)}`;
+const insta = (C.instagram || CLINICA.instagram || '').replace(/^@/, '');
+const primeiroNome = C.boasVindas?.assinatura || '';
+
+// marca: logo (se tiver) ou nome
+if (C.logo) $('[data-marca]').innerHTML = `<img src="${esc(C.logo)}" alt="${esc(CLINICA.nome)}">`;
+if (C.fotoHero) $('[data-hero]').src = C.fotoHero;
+$('[data-titulo]').innerHTML = tituloDuplo(C.titulo || ['Unhas', 'do seu jeito']);
+$('[data-chamada]').textContent = C.chamada || '';
+// bairro do endereço do Google ("R. X, 99 - Bairro, Cidade - UF, CEP")
+const bairro = ((CLINICA.endereco || '').split(',')[1] || '').split(' - ')[1]?.trim();
+$('[data-local]').textContent = C.local || bairro || '';
+if (insta) $('[data-insta-v]').textContent = '@' + insta; else some('[data-insta-v]');
+
+// boas-vindas
+if (C.boasVindas?.texto) {
+  $('[data-bv-titulo]').innerHTML = tituloDuplo(C.boasVindas.titulo || ['Seja', 'bem-vinda']);
+  $('[data-bv-texto]').textContent = C.boasVindas.texto;
+  $('[data-bv-ass]').textContent = C.boasVindas.assinatura || '';
+  const f = C.boasVindas.foto || (C.galeria || [])[0];
+  if (f) $('[data-bv-foto]').src = f; else some('[data-bv-foto]');
+} else some('[data-sec="boasVindas"]');
+
+// serviços
+const SERV = C.servicos || [];
+const mensagem = (serv, per, dia) => {
+  const oi = primeiroNome ? `Olá, ${primeiroNome}!` : 'Olá!';
+  const p = (per || '').toLowerCase();
+  const quando = p && p !== 'qualquer horário' ? `, de preferência ${({ manhã: 'de manhã', tarde: 'à tarde', noite: 'à noite' })[p] || 'às ' + p}` : '';
+  return `${oi} Vi o site e queria marcar: ${serv}${dia ? ', ' + dia : ''}${quando}. ${dia ? 'Tem horário?' : 'Quais horários você tem?'}`;
+};
+$('[data-servicos]').innerHTML = SERV.map((s, i) => `
+  <article class="serv sobe">
+    <div class="ft"><img src="${esc(s.foto)}" alt="" loading="lazy">${s.tag ? `<span class="tag">${esc(s.tag)}</span>` : ''}</div>
+    <div class="cp">
+      ${s.sub ? `<span class="sub">${esc(s.sub)}</span>` : ''}
+      <h3>${esc(s.nome)}</h3>
+      <p>${esc(s.texto)}</p>
+      <div class="pe"><span class="preco${s.preco ? '' : ' sc'}">${esc(s.preco || 'Valor sob consulta').replace(/^a partir de\s*/i, '<small>a partir de</small>')}</span>
+      <a class="quero" href="#pedir" data-escolher="${i}">Quero esse</a></div>
+    </div>
+  </article>`).join('');
+const EXTRAS = C.extras || [];
+if (EXTRAS.length) $('[data-extras]').innerHTML = EXTRAS.map((x) => `
+  <div class="extra sobe">
+    <h3>${esc(x.titulo[0])} <em>${esc(x.titulo[1] || '')}</em></h3>
+    <ul class="linhas">${x.itens.map(([n, v]) => `<li><b>${esc(n)}</b><span>${esc(v)}</span></li>`).join('')}</ul>
+    ${x.nota ? `<p class="nota">${esc(x.nota)}</p>` : ''}
+  </div>`).join(''); else some('[data-extras]');
+
+// dias e horários
+if ((C.dias || []).length || (C.horas || []).length || C.premium) {
+  $('[data-dias]').innerHTML = (C.dias || []).map(([d, s]) => `<li><b>${esc(d)}</b><span>${esc(s)}</span></li>`).join('');
+  if ((C.horas || []).length) $('[data-horas]').innerHTML = C.horas.map((h) => `<span class="${/premium/i.test(h) ? 'pr' : ''}">${esc(h)}</span>`).join('');
+  else { some('[data-horas]'); some('[data-horas-tit]'); }
+  $('[data-horario-livre]').textContent = C.notaHoras || '';
+  const p = C.premium;
+  if (p) $('[data-premium]').innerHTML = `<h3>Horários <em>premium</em></h3><p class="txt" style="font-size:14px">${esc(p.texto)}</p>
+    <ul class="linhas" style="margin-top:10px">${p.itens.map(([n, v]) => `<li><b>${esc(n)}</b><span>${esc(v)}</span></li>`).join('')}</ul>`;
+  else some('[data-premium]');
+} else { some('[data-sec="horarios"]'); some('[data-se-sec="horarios"]'); }
+
+// combinados
+if ((C.politicas || []).length) {
+  $('[data-politicas]').innerHTML = C.politicas.map((t) => `<li>${esc(t)}</li>`).join('');
+  const c = C.cancelamento;
+  if (c) $('[data-canc]').innerHTML = `<h2 class="t h2" style="font-size:clamp(36px,4.4vw,56px)"><span>Cancelamento</span><em>e remarcação</em></h2>
+    <div class="canc">${c.itens.map(([q, v]) => `<div><small>${esc(q)}</small><b>${esc(v)}</b></div>`).join('')}</div>
+    ${c.nota ? `<p class="txt" style="font-size:14px">${esc(c.nota)}</p>` : ''}`;
+  else some('[data-canc]');
+} else { some('[data-sec="combinados"]'); some('[data-se-sec="combinados"]'); }
+
+// galeria
+$('[data-galeria]').innerHTML = (C.galeria || []).map((f, i) => `<figure class="sobe"><img src="${esc(f)}" alt="Trabalho ${i + 1}" loading="lazy"></figure>`).join('');
+if (insta) $$('[data-instagram]').forEach((a) => { a.href = 'https://instagram.com/' + encodeURIComponent(insta); }); else $$('[data-instagram]').forEach((a) => a.remove());
+$('[data-credito]').textContent = C.creditoFotos || '';
+
+// contato
+if (zap) $('[data-tel]').textContent = (C.telefone || CLINICA.telefone || zap) + ' · WhatsApp'; else some('[data-tem-zap]');
+if (insta) $('[data-insta-txt]').textContent = '@' + insta; else some('[data-tem-insta]');
+const mapa = $('[data-mapa]');
+if (mapa) mapa.innerHTML = `<iframe title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(CLINICA.endereco)}&output=embed"></iframe>`;
+
+// pedir horário: monta a mensagem e abre o WhatsApp (sem agenda: quem confirma é o espaço)
+const PERIODOS = C.periodos || ['Manhã', 'Tarde', 'Noite', 'Qualquer horário'];
+// dias: os próximos 14, sem os fechados (C.diasFechados: 0 = domingo); os de C.diasPremium ganham o aviso
+const SEMANA = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+const fechados = C.diasFechados || [0], premium = C.diasPremium || [];
+const DIAS = [];
+for (let i = 1; DIAS.length < 14 && i < 30; i++) {
+  const d = new Date(); d.setDate(d.getDate() + i);
+  if (fechados.includes(d.getDay())) continue;
+  const dm = `${d.getDate()}/${d.getMonth() + 1}`, sem = SEMANA[d.getDay()];
+  DIAS.push({ chip: `${sem.slice(0, 3)} ${dm}${premium.includes(d.getDay()) ? ' · premium' : ''}`, msg: `${d.getDay() % 6 ? 'na' : 'no'} ${sem} (${dm})` });
+}
+DIAS.push({ chip: 'Qualquer dia', msg: '' });
+const sel = { servico: null, dia: null, periodo: null };
+const chips = (tipo, itens) => { $(`[data-escolha="${tipo}"]`).innerHTML = itens.map((n, i) => `<button type="button" data-${tipo}="${i}" aria-pressed="false">${esc(n)}</button>`).join(''); };
+chips('servico', SERV.map((s) => s.chip || s.nome));
+chips('dia', DIAS.map((d) => d.chip));
+chips('periodo', PERIODOS);
+if (C.periodoTitulo) $('[data-per-tit]').textContent = C.periodoTitulo;
+function atualizar() {
+  $$('[data-servico]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.servico === sel.servico));
+  $$('[data-periodo]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.periodo === sel.periodo));
+  $$('[data-dia]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.dia === sel.dia));
+  const s = SERV[sel.servico], b = $('[data-enviar]');
+  b.setAttribute('aria-disabled', !s);
+  if (s && zap) {
+    b.href = linkZap(mensagem(s.chip || s.nome, PERIODOS[sel.periodo], DIAS[sel.dia]?.msg));
+    b.target = '_blank'; b.rel = 'noopener';
+    $('[data-aviso]').textContent = 'Abre o WhatsApp com a mensagem pronta. É só enviar.';
+  } else {
+    b.href = '#contato'; b.removeAttribute('target');
+    $('[data-aviso]').textContent = s ? 'Sem WhatsApp cadastrado: veja o contato abaixo.' : 'Escolha o serviço para montar a mensagem.';
+  }
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-servico],[data-dia],[data-periodo],[data-escolher]');
+  if (!t) return;
+  if (t.dataset.servico) sel.servico = +t.dataset.servico;
+  if (t.dataset.escolher) sel.servico = +t.dataset.escolher;
+  if (t.dataset.periodo) sel.periodo = +t.dataset.periodo;
+  if (t.dataset.dia) sel.dia = +t.dataset.dia;
+  atualizar();
+});
+atualizar();
+
+// topo e menu do celular
+const topo = $('[data-topo]');
+const marcarTopo = () => topo.classList.toggle('rolou', scrollY > 40);
+addEventListener('scroll', marcarTopo, { passive: true }); marcarTopo();
+const menuBtn = $('[data-menu]'), menu = $('#menu');
+menuBtn.addEventListener('click', () => { const a = menu.classList.toggle('aberto'); menuBtn.setAttribute('aria-expanded', a); });
+$$('a', menu).forEach((a) => a.addEventListener('click', () => { menu.classList.remove('aberto'); menuBtn.setAttribute('aria-expanded', false); }));
+
+// entrada ao rolar
+const io = new IntersectionObserver((itens) => itens.forEach((i) => { if (i.isIntersecting) { i.target.classList.add('visivel'); io.unobserve(i.target); } }), { rootMargin: '0px 0px -8% 0px' });
+$$('.sobe').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+</script>
+</body>
+</html>

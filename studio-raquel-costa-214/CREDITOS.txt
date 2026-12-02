@@ -1,0 +1,19 @@
+Fotos do Unsplash (https://unsplash.com), licença Unsplash grátis (filtro license=free), baixadas em 26/11/2026.
+Uso comercial liberado, crédito opcional. Cada arquivo: https://images.unsplash.com/<id>.
+
+hero.jpg          photo-1627687579653-1a7eacb78c82
+sobre.jpg         photo-1740833800495-2247151f4bd2
+agenda.jpg        photo-1612861635753-2170a0a4c218
+s-classico.jpg    photo-1639629509821-c54cdd984227
+s-volume.jpg      photo-1548902378-2ec44c906391
+s-russo.jpg       photo-1790361793363-c09f5e8c835c
+s-lifting.jpg     photo-1792679430507-70d169602db1
+s-manutencao.jpg  photo-1735151226446-1d364b4adc2f
+p1.jpg            photo-1683719312734-e31de63957ab  (trocada 28/11)
+p2.jpg            photo-1535310172250-0dcb6b63324e  (trocada 28/11)
+p3.jpg            photo-1627502208346-b835b72c0f05
+p4.jpg            photo-1658497733178-e2a1ed76cd48
+p5.jpg            photo-1567629307995-b9f33097bd30
+p6.jpg            photo-1715195060250-b321e5cd5171
+
+Para o site real, use fotos do trabalho da própria profissional.
