@@ -1,0 +1,20 @@
+Site da Natália Lima Beauty (empresa 415): modelo "cilios" adaptado para sobrancelhas em 03/12/2026.
+Este index.html substitui o do modelo inteiro (nome e dados já preenchidos aqui).
+Fotos do Unsplash (https://unsplash.com), licença Unsplash grátis (filtro license=free), baixadas em 03/12/2026.
+Uso comercial liberado, crédito opcional. Cada arquivo: https://images.unsplash.com/<id>.
+
+hero.jpg          photo-1669040084821-097235fe53ff
+sobre.jpg         photo-1783013951101-2d9ed3eac234
+agenda.jpg        photo-1792679430669-caa0d70a9c52
+s-design.jpg      photo-1581003250898-36050e78fcd3
+s-henna.jpg       photo-1785860945533-918a531bcdeb
+s-lamination.jpg  photo-1637851497145-0faa2e456081
+s-manutencao.jpg  photo-1792679430491-328fd662ac0c
+p1.jpg            photo-1613730317928-246094cb6a82
+p2.jpg            photo-1785559628246-d1530927c2ab
+p3.jpg            photo-1564278692313-b2d65996fc93
+p4.jpg            flagged/photo-1556743749-bb5642435a63
+p5.jpg            photo-1534143826428-81fc61582afd
+p6.jpg            photo-1777521778743-d152c0404e32
+
+Para o site real, use fotos do trabalho da própria profissional.
