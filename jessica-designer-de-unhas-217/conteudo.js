@@ -11,10 +11,10 @@ window.CONTEUDO = {
     { nome: 'Banho de gel', tag: 'O mais pedido', texto: 'Fortalece e protege a unha natural, sem alterar tamanho ou formato. O esmalte também dura mais: semanas em vez de dias.', preco: 'R$ 150', foto: 'fotos/s-banho-gel.jpg' },
     { nome: 'Manutenção banho de gel', chip: 'Manutenção do banho de gel', texto: 'Repõe a proteção do banho de gel conforme a unha cresce.', preco: 'R$ 105', foto: 'fotos/s-manut-banho.jpg' },
     { nome: 'Esmaltação em gel', texto: 'Cor com brilho intenso e mais durabilidade que o esmalte comum.', preco: 'R$ 110', foto: 'fotos/s-esmaltacao.jpg' },
-    { nome: 'Nail art', texto: 'O valor é definido pela complexidade da técnica e pelo tempo de execução, não pela quantidade de unhas decoradas.', preco: 'a partir de R$ 35', foto: 'fotos/s-nailart.jpg' },
+    { nome: 'Decoração', texto: 'O valor é definido pela complexidade da técnica e pelo tempo de execução, não pela quantidade de unhas decoradas.', preco: 'a partir de R$ 35', foto: 'fotos/s-nailart.jpg' },
   ],
   extras: [
-    { titulo: ['Nail', 'art'], itens: [['Simples', 'a partir de R$ 35'], ['Intermediária', 'a partir de R$ 55'], ['Avançada', 'a partir de R$ 75']], nota: 'O valor é definido pela complexidade da técnica e pelo tempo de execução, não pela quantidade de unhas decoradas.' },
+    { titulo: ['Decoração', ''], itens: [['Simples', 'a partir de R$ 35'], ['Intermediária', 'a partir de R$ 55'], ['Avançada', 'a partir de R$ 75']], nota: 'O valor é definido pela complexidade da técnica e pelo tempo de execução, não pela quantidade de unhas decoradas.' },
     { titulo: ['Remoção e', 'reposição'], itens: [['Remoção total', 'R$ 80'], ['Reposição', 'R$ 10']], nota: 'Remoção segura, sem agredir a unha natural. A reposição é para o ajuste rápido: unha que soltou ou quebrou antes da manutenção.' },
   ],
   dias: [['Terça a sábado', 'atendimento'], ['Segunda-feira', 'sem expediente fixo'], ['Domingo', 'sem expediente, com exceções']],

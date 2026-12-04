@@ -46,7 +46,7 @@ section[id]{scroll-margin-top:64px}
 .topo.rolou{background:#0B0B0DEE;backdrop-filter:blur(10px);border-color:var(--linha)}
 .menu{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
 .marca{display:flex;align-items:center;min-width:0}
-.marca img{height:44px;width:auto}
+.marca img{height:58px;width:auto}
 .marca b{font-family:var(--serif);font-weight:700;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56vw}
 .nav{display:flex;gap:28px;font-size:13px;color:var(--tx2)}
 .nav a:hover{color:var(--tx)}
@@ -170,7 +170,7 @@ section[id]{scroll-margin-top:64px}
   .nav,.menu>.btn{display:none}
   .menu-btn{display:grid}
   .menu{height:64px}
-  .marca img{height:38px}
+  .marca img{height:50px}
   .nav.aberto{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:64px;background:var(--bg);padding:6px var(--gutter) 14px;border-bottom:1px solid var(--linha)}
   .nav.aberto a{padding:14px 0;border-bottom:1px solid var(--linha);font-size:15px;color:var(--tx)}
   .topo:has(.nav.aberto){background:var(--bg)}
@@ -421,16 +421,11 @@ if (mapa) mapa.innerHTML = `<iframe title="Mapa" loading="lazy" referrerpolicy="
 
 // pedir horário: monta a mensagem e abre o WhatsApp (sem agenda: quem confirma é o espaço)
 const PERIODOS = C.periodos || ['Manhã', 'Tarde', 'Noite', 'Qualquer horário'];
-// dias: os próximos 14, sem os fechados (C.diasFechados: 0 = domingo); os de C.diasPremium ganham o aviso
+// dias: só os dias da semana, sem data (data passava a ideia de horário vago); sem os fechados (C.diasFechados: 0 = domingo); os de C.diasPremium ganham o aviso
 const SEMANA = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
 const fechados = C.diasFechados || [0], premium = C.diasPremium || [];
-const DIAS = [];
-for (let i = 1; DIAS.length < 14 && i < 30; i++) {
-  const d = new Date(); d.setDate(d.getDate() + i);
-  if (fechados.includes(d.getDay())) continue;
-  const dm = `${d.getDate()}/${d.getMonth() + 1}`, sem = SEMANA[d.getDay()];
-  DIAS.push({ chip: `${sem.slice(0, 3)} ${dm}${premium.includes(d.getDay()) ? ' · premium' : ''}`, msg: `${d.getDay() % 6 ? 'na' : 'no'} ${sem} (${dm})` });
-}
+const DIAS = [1, 2, 3, 4, 5, 6, 0].filter((n) => !fechados.includes(n))
+  .map((n) => ({ chip: SEMANA[n] + (premium.includes(n) ? ' · premium' : ''), msg: `${n % 6 ? 'na' : 'no'} ${SEMANA[n]}` }));
 DIAS.push({ chip: 'Qualquer dia', msg: '' });
 const sel = { servico: null, dia: null, periodo: null };
 const chips = (tipo, itens) => { $(`[data-escolha="${tipo}"]`).innerHTML = itens.map((n, i) => `<button type="button" data-${tipo}="${i}" aria-pressed="false">${esc(n)}</button>`).join(''); };
